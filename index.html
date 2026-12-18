@@ -1,42 +1,60 @@
 
-print("===== SIMPLE CALCULATOR =====")
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+<body>
 
-while True:
-    print("\nSelect an operation:")
-    print("1. Addition (+)")
-    print("2. Subtraction (-)")
-    print("3. Multiplication (*)")
-    print("4. Division (/)")
-    print("5. Exit")
+    <h2>Simple Calculator</h2>
 
-    choice = input("Enter your choice (1-5): ")
+    Enter First Number:
+    <input type="number" id="num1">
 
-    if choice == '5':
-        print("Thank you for using Calculator!")
-        break
+    <br><br>
 
-    if choice not in ['1', '2', '3', '4']:
-        print("Invalid choice! Please try again.")
-        continue
+    Enter Second Number:
+    <input type="number" id="num2">
 
-    num1 = float(input("Enter first number: "))
-    num2 = float(input("Enter second number: "))
+    <br><br>
 
-    if choice == '1':
-        result = num1 + num2
-        print("Result:", result)
+    <button onclick="add()">Addition</button>
+    <button onclick="subtract()">Subtraction</button>
+    <button onclick="multiply()">Multiplication</button>
+    <button onclick="divide()">Division</button>
 
-    elif choice == '2':
-        result = num1 - num2
-        print("Result:", result)
+    <h3 id="result">Result: </h3>
 
-    elif choice == '3':
-        result = num1 * num2
-        print("Result:", result)
+    <script>
+        function add() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (a + b);
+        }
 
-    elif choice == '4':
-        if num2 == 0:
-            print("Error! Cannot divide by zero.")
-        else:
-            result = num1 / num2
-            print("Result:", result)
+        function subtract() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (a - b);
+        }
+
+        function multiply() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (a * b);
+        }
+
+        function divide() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+
+            if (b == 0) {
+                document.getElementById("result").innerHTML = "Cannot divide by zero";
+            } else {
+                document.getElementById("result").innerHTML = "Result: " + (a / b);
+            }
+        }
+    </script>
+
+</body>
+</html>
